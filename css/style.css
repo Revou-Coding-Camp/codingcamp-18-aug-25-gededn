@@ -1,0 +1,313 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    /* Mengaktifkan scrolling dengan menghapus properti flexbox yang membatasi */
+    min-height: 100vh;
+    background: linear-gradient(135deg, #FFDDE1 0%, #E3E0F6 100%);
+    position: relative;
+    overflow-x: hidden;
+    color: #333;
+    padding-bottom: 50px;
+}
+
+.background-stars {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.5) 1px, transparent 1.5px);
+    background-size: 50px 50px;
+    opacity: 0.8;
+    animation: move-stars 20s linear infinite;
+}
+
+@keyframes move-stars {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-50px);
+    }
+}
+
+.card-container {
+    background-color: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    width: 90%;
+    max-width: 500px;
+    text-align: center;
+    position: relative;
+    z-index: 10;
+    margin: 50px auto;
+}
+
+.main-title {
+    font-size: 2.2em;
+    font-weight: 600;
+    color: #4A4A4A;
+    margin: 0 0 5px 0;
+}
+
+.subtitle {
+    font-size: 1em;
+    color: #777;
+    margin: 0 0 20px 0;
+}
+
+.input-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.task-input-group, .deadline-input-group {
+    display: flex;
+    width: 100%;
+    gap: 10px;
+}
+
+#task-input, #date-input {
+    flex: 1;
+    padding: 12px 15px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    font-size: 1em;
+    transition: border-color 0.3s;
+}
+
+#task-input::placeholder, #date-input::placeholder {
+    color: #bbb;
+}
+
+#task-input:focus, #date-input:focus {
+    outline: none;
+    border-color: #A993F5;
+}
+
+.add-btn {
+    background: linear-gradient(135deg, #FF69B4, #A993F5);
+    color: white;
+    font-size: 1.5em;
+    border: none;
+    border-radius: 10px;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.add-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+.deadline-btn {
+    padding: 10px 15px;
+    background-color: #A993F5;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: background-color 0.2s;
+}
+
+.deadline-btn:hover {
+    background-color: #8C7AD0;
+}
+
+.progress-section {
+    background-color: #F8F4FF;
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 25px;
+    text-align: left;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    position: relative;
+}
+
+.progress-title {
+    font-size: 1.2em;
+    font-weight: 600;
+    margin: 0;
+    color: #6C63FF;
+}
+
+#progress-text {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    font-weight: 600;
+    color: #6C63FF;
+}
+
+.progress-bar-container {
+    background-color: #E0E0E0;
+    border-radius: 10px;
+    height: 10px;
+    margin-top: 10px;
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, #A993F5, #FF69B4);
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.5s ease-in-out;
+}
+
+.progress-percent {
+    text-align: center;
+    font-size: 0.9em;
+    color: #888;
+    margin-top: 5px;
+}
+
+.task-list {
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.empty-state {
+    padding: 40px 20px;
+    text-align: center;
+    color: #999;
+    background-color: #f7f7f7;
+    border-radius: 15px;
+}
+
+.empty-icon {
+    font-size: 3em;
+    margin-bottom: 10px;
+}
+
+.empty-icon span {
+    vertical-align: middle;
+}
+
+.footer-text {
+    margin-top: 20px;
+    font-size: 0.9em;
+    color: #777;
+    font-weight: 600;
+}
+
+.copyright {
+    margin-top: 20px;
+    font-size: 0.8em;
+    color: #888;
+    text-align: center;
+}
+
+/* --- Gaya untuk Item Tugas --- */
+.task-item {
+    background-color: #FFFBD0;
+    border-radius: 15px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    opacity: 0; /* Awalnya tidak terlihat */
+    transform: translateY(20px); /* Awalnya di bawah */
+    animation: slide-up 0.5s ease-out forwards;
+}
+
+.task-content {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    flex-grow: 1;
+    margin-left: 15px;
+}
+
+.task-text {
+    font-weight: 600;
+    margin: 0;
+}
+
+.task-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8em;
+    color: #888;
+    margin-top: 4px;
+}
+
+.task-icon-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2em;
+    color: #FFD43B;
+}
+
+.delete-btn {
+    background-color: #FF5E5E;
+    color: white;
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: background-color 0.2s;
+}
+
+.delete-btn:hover {
+    background-color: #E04343;
+}
+
+/* Animasi untuk task */
+@keyframes slide-up {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- Gaya untuk Statistik --- */
+.stats-section {
+    background: linear-gradient(135deg, #E0E2FF, #D7D5FF);
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-around;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.stat-box {
+    text-align: center;
+    color: #6C63FF;
+    font-weight: 600;
+}
+
+.stat-box i {
+    font-size: 1.5em;
+    margin-bottom: 5px;
+}
+
+.stat-box span {
+    display: block;
+    font-size: 1.8em;
+    margin-top: 5px;
+}
+
+.stat-box p {
+    font-size: 0.9em;
+    margin: 0;
+    color: #555;
+}

@@ -3,27 +3,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <!-- CSS EXTERNAL -->
-    <link rel="stylesheet" href="css\style.css"> 
-    
-</head> 
+    <title>Todo List Seru!</title>
+    <link rel="stylesheet" href="css\style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
 <body>
-    <!-- header, title, logo -->
-    <header>
-        <h1>Todo List</h1>
-        <img src="images/logo.png" alt="Logo" class="logo">
-    </header>
+    <div class="background-stars"></div>
+    <main class="card-container">
+        <h1 class="main-title">Todo List Seru! 🥳</h1>
+        <p class="subtitle">Yuk, catat semua yang ingin kamu lakukan! 🌈</p>
 
-   <!-- main content, todo list form, list todo -->
-    <main></main>
+        <div class="input-section">
+            <div class="task-input-group">
+                <input type="text" id="task-input" placeholder="Apa yang ingin kamu lakukan hari ini? ✨">
+                <button id="add-task-btn" class="add-btn">+</button>
+            </div>
+            <div class="deadline-input-group">
+                <input type="text" id="date-input" placeholder="dd/mm/yyyy" onfocus="(this.type='date')" onblur="(this.type='text')">
+                <button class="deadline-btn">Besok</button>
+                <button class="deadline-btn">Minggu</button>
+            </div>
+        </div>
 
-    <footer>
-        <span>&copy; 2025 Dharma Nakula. All rights reserved.</span>
+        <div class="progress-section">
+            <h2 class="progress-title">Progress Kamu</h2>
+            <span id="progress-text">0/0</span>
+            <div class="progress-bar-container">
+                <div class="progress-bar" style="width: 0%;"></div>
+            </div>
+            <p class="progress-percent">0% selesai</p>
+        </div>
+
+        <div class="task-list" id="task-list">
+            <div class="empty-state">
+                <div class="empty-icon">
+                    <span role="img" aria-label="file-icon">📄</span><span role="img" aria-label="pencil-icon">✏️</span>
+                </div>
+                <p>Belum ada tugas nih! Yuk tambahkan yang pertama!</p>
+            </div>
+        </div>
+        
+        <div class="stats-section">
+            <div class="stat-box">
+                <i class="fa-regular fa-clipboard"></i>
+                <span id="total-tasks">0</span>
+                <p>Total</p>
+            </div>
+            <div class="stat-box">
+                <i class="fa-solid fa-square-check"></i>
+                <span id="completed-tasks">0</span>
+                <p>Selesai</p>
+            </div>
+            <div class="stat-box">
+                <i class="fa-regular fa-clock"></i>
+                <span id="pending-tasks">0</span>
+                <p>Belum</p>
+            </div>
+        </div>
+        
+        <p class="footer-text">Semangat menyelesaikan tugasmu! 💪✨</p>
+    </main>
+
+    <footer class="copyright">
+        <p>2025 Dharma Nakula. All rights reserved.</p>
     </footer>
 
-
-    <!--JS EXTERNAL-->
     <script src="js\script.js"></script>
 </body>
 </html>
